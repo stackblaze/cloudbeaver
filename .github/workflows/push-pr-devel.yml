@@ -16,14 +16,18 @@ concurrency:
 
 jobs:
   build-server:
-    uses: dbeaver/dbeaver-common/.github/workflows/mvn-package.yml@devel
-    name: Check
-    secrets: inherit
-    with:
-      mvn-args: -Dplain-api-server -Dheadless-platform
-      project-directory: ./cloudbeaver/server/product/aggregate
-      project-deps: ./cloudbeaver/project.deps
-      timeout-minutes: 5
+    # The release image's backend stage (deploy/docker/stackblaze/Dockerfile),
+    # built with the DBeaver SHAs it pins. Upstream's mvn-package workflow
+    # clones DBeaver `devel`, which this fork does not compile against, so it
+    # failed on every PR since 2026-10-21 whatever the change.
+    name: Check / Build Java
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the backend like the release image
+        run: docker buildx build --target backend -f deploy/docker/stackblaze/Dockerfile .
 
   build-frontend:
     name: Frontend
