@@ -13,8 +13,6 @@
   <modules>
     <!-- dbeaver common -->
     <module>../../../../dbeaver-common</module>
-    <!-- datadam api (dbeaver ce needs it since upstream added datadam) -->
-    <module>../../../../datadam-api/apis</module>
     <!-- dbeaver ce -->
     <module>../../../../dbeaver</module>
     <!-- cloudbeaver -->
