@@ -35,8 +35,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN apt-get -o Acquire::Retries=5 update \
     && apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
         git curl ca-certificates unzip zip \
-    && curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
-      | tar -xz -C /opt \
+    && { curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o /tmp/maven.tgz \
+           "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
+      || curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o /tmp/maven.tgz \
+           "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"; } \
+    && tar -xzf /tmp/maven.tgz -C /opt && rm /tmp/maven.tgz \
     && mvn -version \
     && rm -rf /var/lib/apt/lists/*
 
