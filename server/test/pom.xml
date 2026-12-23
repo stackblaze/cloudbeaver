@@ -15,6 +15,7 @@
 
     <modules>
         <module>io.cloudbeaver.test.platform</module>
+        <module>io.stackblaze.dbeaver.ext.messaging.test</module>
     </modules>
 
     <properties>

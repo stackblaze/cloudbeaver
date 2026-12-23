@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.2"?>
+<!--
+    Kafka and RabbitMQ as native (non-JDBC) data sources: neither speaks SQL, so
+    the navigator tree lists topics / queues and the Data tab shows messages.
+    Both are read only.
+
+    The drivers declare no jar files. The Kafka client is embedded in this
+    bundle (lib/), RabbitMQ is read over its management HTTP API with the JDK's
+    own client, so there is nothing to download or to copy into drivers/.
+-->
+<plugin>
+    <extension point="org.jkiss.dbeaver.dataSourceProvider">
+        <datasource
+                class="io.stackblaze.dbeaver.ext.messaging.kafka.KafkaDataSourceProvider"
+                description="Native Apache Kafka connector, read only (Stackblaze)"
+                id="kafka"
+                label="Kafka"
+                icon="icons/kafka_icon.png"
+                dialect="messaging">
+
+            <tree path="kafka" label="Kafka data source">
+                <items label="Topic" path="topic" property="topics" icon="#table">
+                </items>
+            </tree>
+
+            <drivers managable="true">
+                <driver
+                        id="kafka"
+                        label="Kafka"
+                        icon="icons/kafka_icon.png"
+                        iconBig="icons/kafka_icon_big.png"
+                        category="Messaging"
+                        description="Apache Kafka topics and their newest messages. Read only: it joins no consumer group and commits no offsets."
+                        categories="messaging,kafka"
+                        webURL="https://kafka.apache.org/"
+                        defaultPort="9092"
+                        defaultDatabase=""
+                        defaultUser=""
+                        anonymous="true"
+                        sampleURL="kafka://{host}:{port}"
+                        supportedConfigurationTypes="MANUAL,URL"
+                        promotesSingleConnection="true">
+                    <parameter name="supports-references" value="false"/>
+                    <parameter name="supports-indexes" value="false"/>
+                    <parameter name="supports-stored-code" value="false"/>
+                </driver>
+            </drivers>
+        </datasource>
+
+        <datasource
+                class="io.stackblaze.dbeaver.ext.messaging.rabbitmq.RabbitDataSourceProvider"
+                description="Native RabbitMQ connector over the management HTTP API, read only (Stackblaze)"
+                id="rabbitmq"
+                label="RabbitMQ"
+                icon="icons/rabbitmq_icon.png"
+                dialect="messaging">
+
+            <tree path="rabbitmq" label="RabbitMQ data source">
+                <items label="Virtual host" path="vhost" property="virtualHosts" icon="#database">
+                    <items label="Queue" path="queue" property="queues" icon="#table">
+                    </items>
+                </items>
+            </tree>
+
+            <drivers managable="true">
+                <!-- The port is the management HTTP API, not AMQP (5672). -->
+                <driver
+                        id="rabbitmq"
+                        label="RabbitMQ"
+                        icon="icons/rabbitmq_icon.png"
+                        iconBig="icons/rabbitmq_icon_big.png"
+                        category="Messaging"
+                        description="RabbitMQ queues over the management HTTP API (port 15672). Looking at a classic queue peeks at up to 200 messages from its head: RabbitMQ hands them out and puts them back, so they stay in the queue but come back marked as redelivered. Messages of a quorum queue are only shown when it has no delivery limit (policy delivery-limit -1) and at most 32 messages are ready: otherwise every peek counts toward the limit (20 by default), over which RabbitMQ drops or dead-letters the message, or changes the order of the queue. Messages of streams are not shown either: the API cannot read them."
+                        categories="messaging,rabbitmq"
+                        webURL="https://www.rabbitmq.com/"
+                        defaultPort="15672"
+                        defaultDatabase=""
+                        defaultUser=""
+                        sampleURL="rabbitmq://{host}:{port}/{database}"
+                        supportedConfigurationTypes="MANUAL,URL"
+                        promotesSingleConnection="true">
+                    <parameter name="supports-references" value="false"/>
+                    <parameter name="supports-indexes" value="false"/>
+                    <parameter name="supports-stored-code" value="false"/>
+                </driver>
+            </drivers>
+        </datasource>
+    </extension>
+
+    <extension point="org.jkiss.dbeaver.sqlDialect">
+        <dialect
+                id="messaging"
+                label="Messaging"
+                class="io.stackblaze.dbeaver.ext.messaging.model.MessagingSQLDialect"
+                description="Kafka / RabbitMQ (browsing only, no query language)"
+                icon="icons/kafka_icon.png"/>
+    </extension>
+</plugin>

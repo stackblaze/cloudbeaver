@@ -79,6 +79,8 @@
         <driver id="s3:rustfs"/>
         <driver id="mongodb:mongodb"/>
         <driver id="opensearch:opensearch_jdbc"/>
+        <driver id="kafka:kafka"/>
+        <driver id="rabbitmq:rabbitmq"/>
     </extension>
 
 

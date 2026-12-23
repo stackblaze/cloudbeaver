@@ -36,6 +36,7 @@
         <module>io.stackblaze.dbeaver.ext.s3</module>
         <module>io.stackblaze.dbeaver.ext.mongodb</module>
         <module>io.stackblaze.dbeaver.ext.opensearch</module>
+        <module>io.stackblaze.dbeaver.ext.messaging</module>
 
         <module>io.cloudbeaver.product.ce</module>
     </modules>
