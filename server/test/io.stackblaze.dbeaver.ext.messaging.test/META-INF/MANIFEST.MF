@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Stackblaze Kafka and RabbitMQ Driver Tests
+Bundle-Vendor: Stackblaze
+Bundle-SymbolicName: io.stackblaze.dbeaver.ext.messaging.test
+Bundle-Version: 1.0.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Fragment-Host: io.stackblaze.dbeaver.ext.messaging
+Import-Package: com.sun.net.httpserver
+Require-Bundle: junit-jupiter-api,
+ junit-jupiter-params,
+ org.opentest4j
+Automatic-Module-Name: io.stackblaze.dbeaver.ext.messaging.test

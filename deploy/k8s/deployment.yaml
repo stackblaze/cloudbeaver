@@ -64,7 +64,9 @@ data:
                 "duckdb:duckdb_jdbc",
                 "clickhouse:com_clickhouse",
                 "mongodb:mongodb",
-                "opensearch:opensearch_jdbc"
+                "opensearch:opensearch_jdbc",
+                "kafka:kafka",
+                "rabbitmq:rabbitmq"
             ],
             resourceQuotas: {
                 dataExportFileSizeLimit: 10000000,
